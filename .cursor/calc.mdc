@@ -1,0 +1,51 @@
+---
+description: Cursor AI rules for the Sage Calculator project
+globs: 
+  - "**/*.html"
+  - "**/*.css"  
+  - "**/*.js"
+alwaysApply: true
+---
+
+# Project Rules — Sage Calculator
+
+## Project Overview
+- Pure HTML / CSS / JavaScript (no framework, no bundler)
+- Single-file structure: `calculator.html`
+- Google Fonts via CDN (DM Mono, Nunito)
+
+## File & Folder Structure
+- Keep single-file architecture unless the project explicitly scales
+- No build tools, no node_modules — keep it dependency-free
+
+## Design System
+- Color palette is defined exclusively via CSS custom properties (`:root` variables)
+- Never hardcode color hex values outside of `:root`
+- Color naming convention: `--{palette}-{shade}` (e.g., `--sage-400`, `--dust-200`)
+- Button variants must follow the class naming pattern:
+  - `.btn` (base) + `.btn-{variant}` (e.g., `.btn-num`, `.btn-op`, `.btn-eq`, `.btn-fn`)
+
+## CSS Conventions
+- Use CSS custom properties for all design tokens (color, shadow, radius)
+- Mobile-first with `@media (max-width: 400px)` breakpoint
+- Transition shorthand order: `transform`, `box-shadow`, `background`
+- `aspect-ratio: 1 / 1` for circular buttons; override with `aspect-ratio: unset` for exceptions
+- No inline styles — all styles belong in `<style>` block
+
+## JavaScript Conventions
+- State is managed in a single plain object (`const state = { ... }`)
+- All state mutations happen inside dedicated handler functions (`handleNum`, `handleOp`, etc.)
+- `updateDisplay()` is the single source of truth for DOM updates — always call it after any state change
+- Use event delegation on the parent container (`.btn-grid`) instead of per-button listeners
+- Keyboard shortcuts must mirror button actions via the same handler functions
+- Floating-point safety: always round results with `toPrecision(10)` before storing in state
+- No `eval()` — implement each operator explicitly with `switch`
+
+## Accessibility
+- Every button must have an `aria-label` if the visible text is a symbol
+- The calculator wrapper must have `role="application"` and `aria-label`
+- Font size must never drop below 11px
+
+## Error Handling
+- Division by zero returns the string `'Error'` and must be handled gracefully in all subsequent operations
+- Input length is capped at 12 digits — enforce this in `handleNum`
